@@ -5,17 +5,13 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import load_img, img_to_array
 import numpy as np
 
-app = Flask(_name_)
+app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = './uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB limit
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-# Load ensemble models
-models = {
-    'best': load_model('models/best_model.h5'),
-    'final': load_model('models/final_model.h5'),
-    'standard': load_model('models/model.h5')
-}
+# Load model
+model = load_model('models/model.h5')
 CLASS_LABELS = ['glioma', 'meningioma', 'notumor', 'pituitary']
 
 def predict_tumor(image_path):
@@ -23,9 +19,8 @@ def predict_tumor(image_path):
     img_array = img_to_array(img) / 255.0
     img_array = np.expand_dims(img_array, axis=0)
     
-    # Ensemble prediction
-    predictions = [model.predict(img_array, verbose=0)[0] for model in models.values()]
-    avg_pred = np.mean(predictions, axis=0)
+    # Model prediction
+    avg_pred = model.predict(img_array, verbose=0)[0]
     pred_idx = np.argmax(avg_pred)
     
     return {
@@ -52,5 +47,5 @@ def index():
 def uploaded_file(filename):
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

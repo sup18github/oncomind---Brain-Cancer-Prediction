@@ -21,6 +21,7 @@ oncomind/
 │   └── model.h5             # Trained CNN model (Git LFS)
 ├── templates/
 │   └── index.html           # Frontend UI
+├── output/                  # App demo screenshots
 └── uploads/                 # Runtime: uploaded MRI images (gitignored)
 ```
 
@@ -130,6 +131,14 @@ The best model checkpoint will be saved to `models/best_model.h5` and the final 
 - **Frontend:** HTML, CSS, JavaScript
 - **ML:** CNN (Convolutional Neural Network)
 - **Model Storage:** Git LFS
+
+---
+
+## 📸 Screenshots
+
+| Upload Screen | Prediction Result |
+|---|---|
+| ![Upload](output/Screenshot%202025-05-13%20222457.png) | ![Result](output/Screenshot%202025-05-13%20222732.png) |
 
 ---
 

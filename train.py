@@ -64,5 +64,5 @@ def train_model():
     plt.savefig('static/training_metrics.png')
     return model, history
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     train_model()
